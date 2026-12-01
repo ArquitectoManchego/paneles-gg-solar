@@ -1,0 +1,224 @@
+'use client';
+
+import { Suspense, useState } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { Stars } from '@react-three/drei';
+import {
+  AlertTriangle,
+  Eye,
+  EyeOff,
+  Moon,
+  RotateCcw,
+  Sun,
+  Zap,
+  ZapOff,
+} from 'lucide-react';
+import { HotspotId, SolarConfigurationSpec } from '@/types/solar';
+import { HOTSPOT_DETAILS } from '@/data/configurations';
+import { HouseModel } from './HouseModel';
+import { SolarComponents3D } from './SolarComponents3D';
+import { EnergyFlowParticles } from './EnergyFlowParticles';
+import { HotspotOverlay } from './HotspotOverlay';
+import { CameraRig } from './CameraRig';
+
+interface SolarHouseCanvasProps {
+  config: SolarConfigurationSpec;
+  isNight: boolean;
+  onToggleNight: () => void;
+  isBlackout: boolean;
+  onToggleBlackout: () => void;
+}
+
+export function SolarHouseCanvas({
+  config,
+  isNight,
+  onToggleNight,
+  isBlackout,
+  onToggleBlackout,
+}: SolarHouseCanvasProps) {
+  const [selectedHotspot, setSelectedHotspot] = useState<HotspotId | null>(null);
+  const [showLabels, setShowLabels] = useState(true);
+  const [resetSignal, setResetSignal] = useState(0);
+
+  const houseHasPower = config.hasBlackoutBackup || (config.usesCFE && !isBlackout);
+  const activeHotspot =
+    selectedHotspot && config.activeComponents.includes(selectedHotspot)
+      ? HOTSPOT_DETAILS[selectedHotspot]
+      : null;
+
+  return (
+    <div
+      data-testid="scene3d-canvas-container"
+      className="relative h-[460px] w-full overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-2xl sm:h-[540px]"
+    >
+      {/* Top Status Telemetry Bar */}
+      <div className="pointer-events-none absolute left-3 right-3 top-3 z-10 flex flex-wrap items-center justify-between gap-2">
+        <div className="pointer-events-auto flex flex-wrap items-center gap-2">
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold backdrop-blur-md ${
+              houseHasPower
+                ? 'border-emerald-500/40 bg-emerald-950/80 text-emerald-300'
+                : 'border-red-500/50 bg-red-950/85 text-red-300'
+            }`}
+          >
+            {houseHasPower ? <Zap className="h-3.5 w-3.5" /> : <ZapOff className="h-3.5 w-3.5" />}
+            Casa: {houseHasPower ? 'Con Energía' : 'Sin Luz (Anti-Isla)'}
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/85 px-3 py-1 text-xs font-medium text-slate-200 backdrop-blur-md">
+            Red CFE:{' '}
+            {!config.usesCFE
+              ? 'No requerida (Off-Grid)'
+              : isBlackout
+              ? 'Apagón Simulado'
+              : 'Activa'}
+          </span>
+        </div>
+
+        {/* Interactive Simulation Controls */}
+        <div className="pointer-events-auto flex items-center gap-1.5">
+          <button
+            type="button"
+            data-testid="scene3d-daynight-toggle-btn"
+            onClick={onToggleNight}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1.5 text-xs font-semibold text-slate-100 backdrop-blur-md transition hover:border-amber-400"
+          >
+            {isNight ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5 text-sky-400" />}
+            {isNight ? 'Día' : 'Noche'}
+          </button>
+
+          {config.usesCFE && (
+            <button
+              type="button"
+              data-testid="scene3d-blackout-toggle-btn"
+              onClick={onToggleBlackout}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold backdrop-blur-md transition ${
+                isBlackout
+                  ? 'border-red-500 bg-red-500/20 text-red-200'
+                  : 'border-slate-700 bg-slate-900/90 text-slate-100 hover:border-red-400'
+              }`}
+            >
+              <AlertTriangle className="h-3.5 w-3.5 text-red-400" />
+              {isBlackout ? 'Restaurar CFE' : 'Simular Apagón'}
+            </button>
+          )}
+
+          <button
+            type="button"
+            data-testid="scene3d-labels-toggle-btn"
+            aria-label={showLabels ? 'Ocultar etiquetas 3D' : 'Mostrar etiquetas 3D'}
+            onClick={() => setShowLabels((v) => !v)}
+            className="rounded-lg border border-slate-700 bg-slate-900/90 p-1.5 text-slate-200 backdrop-blur-md transition hover:border-amber-400"
+          >
+            {showLabels ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+          </button>
+
+          <button
+            type="button"
+            data-testid="scene3d-camera-reset-btn"
+            aria-label="Restablecer cámara 3D"
+            onClick={() => setResetSignal((n) => n + 1)}
+            className="rounded-lg border border-slate-700 bg-slate-900/90 p-1.5 text-slate-200 backdrop-blur-md transition hover:border-amber-400"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Three.js Canvas */}
+      <Canvas
+        shadows
+        dpr={[1, 2]}
+        camera={{ position: [7.8, 5.4, 7.6], fov: 40 }}
+        onPointerMissed={() => setSelectedHotspot(null)}
+      >
+        <color attach="background" args={[isNight ? '#020617' : '#0c192c']} />
+        <fog attach="fog" args={[isNight ? '#020617' : '#0c192c', 16, 30]} />
+
+        <ambientLight intensity={isNight ? 0.35 : 0.72} />
+        <directionalLight
+          position={isNight ? [-6, 9, -5] : [8, 12, 6]}
+          intensity={isNight ? 0.45 : 1.7}
+          color={isNight ? '#93c5fd' : '#fffbeb'}
+          castShadow
+          shadow-mapSize-width={1024}
+          shadow-mapSize-height={1024}
+        />
+
+        {/* Sun or Moon Orb */}
+        <mesh position={isNight ? [-7, 7.5, -7] : [7, 8.5, -5]}>
+          <sphereGeometry args={[0.65, 20, 20]} />
+          <meshStandardMaterial
+            color={isNight ? '#e2e8f0' : '#fbbf24'}
+            emissive={isNight ? '#94a3b8' : '#f59e0b'}
+            emissiveIntensity={isNight ? 0.8 : 2.2}
+          />
+        </mesh>
+
+        {isNight && <Stars radius={45} depth={20} count={900} factor={2.5} fade />}
+
+        <Suspense fallback={null}>
+          <HouseModel
+            isNight={isNight}
+            houseHasPower={houseHasPower}
+            usesCFE={config.usesCFE}
+            isBlackout={isBlackout}
+          />
+          <SolarComponents3D
+            config={config}
+            isNight={isNight}
+            isBlackout={isBlackout}
+            selectedHotspot={selectedHotspot}
+            onSelectHotspot={setSelectedHotspot}
+          />
+          <EnergyFlowParticles
+            config={config}
+            isNight={isNight}
+            isBlackout={isBlackout}
+          />
+          <HotspotOverlay
+            config={config}
+            selectedHotspot={selectedHotspot}
+            onSelectHotspot={setSelectedHotspot}
+            showLabels={showLabels}
+          />
+          <CameraRig configId={config.id} resetSignal={resetSignal} />
+        </Suspense>
+      </Canvas>
+
+      {/* Bottom Interactive Hint or Hotspot Inspector Drawer */}
+      {activeHotspot ? (
+        <div
+          data-testid="scene3d-hotspot-inspector"
+          className="absolute bottom-3 left-3 right-3 z-20 rounded-xl border border-amber-500/40 bg-slate-900/95 p-3.5 shadow-xl backdrop-blur-md sm:left-auto sm:max-w-sm"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+                {activeHotspot.subtitle}
+              </p>
+              <h4 className="text-sm font-bold text-white">{activeHotspot.title}</h4>
+            </div>
+            <button
+              type="button"
+              data-testid="scene3d-hotspot-close-btn"
+              onClick={() => setSelectedHotspot(null)}
+              className="rounded px-1.5 py-0.5 text-xs text-slate-400 hover:bg-slate-800 hover:text-white"
+            >
+              ✕
+            </button>
+          </div>
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+            {activeHotspot.description}
+          </p>
+          <p className="mt-2 rounded-md bg-slate-800/90 px-2.5 py-1 text-[11px] font-medium text-emerald-300">
+            {activeHotspot.specHighlight}
+          </p>
+        </div>
+      ) : (
+        <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded-lg border border-slate-800 bg-slate-900/75 px-3 py-1.5 text-[11px] text-slate-300 backdrop-blur-md">
+          Arrastra para rotar 360° · Haz clic en cualquier etiqueta para inspeccionar
+        </div>
+      )}
+    </div>
+  );
+}
