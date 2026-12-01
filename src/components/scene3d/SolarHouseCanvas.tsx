@@ -2,7 +2,7 @@
 
 import { Suspense, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { Stars } from '@react-three/drei';
+import { ContactShadows, Stars } from '@react-three/drei';
 import {
   AlertTriangle,
   Eye,
@@ -124,33 +124,50 @@ export function SolarHouseCanvas({
         </div>
       </div>
 
-      {/* Three.js Canvas */}
+      {/* Three.js Studio Architectural Canvas */}
       <Canvas
         shadows
         dpr={[1, 2]}
-        camera={{ position: [7.8, 5.4, 7.6], fov: 40 }}
+        camera={{ position: [-7.4, 5.2, 8.6], fov: 36 }}
         onPointerMissed={() => setSelectedHotspot(null)}
       >
-        <color attach="background" args={[isNight ? '#020617' : '#0c192c']} />
-        <fog attach="fog" args={[isNight ? '#020617' : '#0c192c', 16, 30]} />
+        <color attach="background" args={[isNight ? '#040a18' : '#1b2e1e']} />
+        <fog attach="fog" args={[isNight ? '#040a18' : '#1b2e1e', 18, 34]} />
 
-        <ambientLight intensity={isNight ? 0.35 : 0.72} />
+        {/* Architectural Studio Lighting (soft sky/ground hemisphere + warm sunlight + cool rim fill) */}
+        <hemisphereLight
+          args={[
+            isNight ? '#1e3a8a' : '#f8fafc',
+            isNight ? '#090d16' : '#3d5232',
+            isNight ? 0.55 : 1.15,
+          ]}
+        />
         <directionalLight
-          position={isNight ? [-6, 9, -5] : [8, 12, 6]}
-          intensity={isNight ? 0.45 : 1.7}
-          color={isNight ? '#93c5fd' : '#fffbeb'}
+          position={isNight ? [-7, 9, -6] : [-9, 13, 8]}
+          intensity={isNight ? 0.45 : 2.1}
+          color={isNight ? '#93c5fd' : '#fffdf5'}
           castShadow
-          shadow-mapSize-width={1024}
-          shadow-mapSize-height={1024}
+          shadow-mapSize-width={2048}
+          shadow-mapSize-height={2048}
+          shadow-camera-left={-8}
+          shadow-camera-right={8}
+          shadow-camera-top={8}
+          shadow-camera-bottom={-8}
+          shadow-bias={-0.0004}
+        />
+        <directionalLight
+          position={[8, 6, -6]}
+          intensity={isNight ? 0.25 : 0.65}
+          color={isNight ? '#60a5fa' : '#e0f2fe'}
         />
 
-        {/* Sun or Moon Orb */}
-        <mesh position={isNight ? [-7, 7.5, -7] : [7, 8.5, -5]}>
-          <sphereGeometry args={[0.65, 20, 20]} />
+        {/* Sun / Moon Visual Orb */}
+        <mesh position={isNight ? [-7.5, 7.2, -6] : [-8.5, 8.2, -5.5]}>
+          <sphereGeometry args={[0.62, 20, 20]} />
           <meshStandardMaterial
-            color={isNight ? '#e2e8f0' : '#fbbf24'}
+            color={isNight ? '#e2e8f0' : '#fde047'}
             emissive={isNight ? '#94a3b8' : '#f59e0b'}
-            emissiveIntensity={isNight ? 0.8 : 2.2}
+            emissiveIntensity={isNight ? 0.8 : 2.0}
           />
         </mesh>
 
@@ -180,6 +197,13 @@ export function SolarHouseCanvas({
             selectedHotspot={selectedHotspot}
             onSelectHotspot={setSelectedHotspot}
             showLabels={showLabels}
+          />
+          <ContactShadows
+            position={[0, -0.35, 0.25]}
+            opacity={0.45}
+            scale={15}
+            blur={2.2}
+            far={4}
           />
           <CameraRig configId={config.id} resetSignal={resetSignal} />
         </Suspense>

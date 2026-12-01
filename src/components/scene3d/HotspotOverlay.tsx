@@ -20,15 +20,15 @@ const ALL_HOTSPOTS: HotspotId[] = [
   'cfe-meter',
 ];
 
-// Staggered positions so floating labels stay clearly separated from the default orbit view
+// Clearly separated 3D anchor coordinates for the front-left-to-right isometric camera
 const HOTSPOT_POSITIONS: Record<HotspotId, [number, number, number]> = {
-  panels: [-1.2, 4.2, -0.35],
-  microinverters: [-0.9, 3.45, 1.95],
-  inverter: [2.35, 3.05, 1.25],
-  battery: [2.5, 0.3, 1.25],
-  protections: [2.35, 1.95, -0.45],
-  'smart-meter': [2.5, 0.55, -0.95],
-  'cfe-meter': [3.95, 3.25, -0.75],
+  panels: [-1.45, 3.85, -0.35],
+  microinverters: [-2.65, 2.5, 1.35],
+  inverter: [1.1, 2.45, 2.85],
+  battery: [1.05, 0.3, 3.15],
+  protections: [2.25, 2.05, 2.75],
+  'smart-meter': [2.35, 0.8, 2.95],
+  'cfe-meter': [3.45, 1.75, 2.0],
 };
 
 const HOTSPOT_SHORT_LABEL: Record<HotspotId, string> = {

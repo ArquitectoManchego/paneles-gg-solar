@@ -12,24 +12,25 @@ interface CameraRigProps {
   resetSignal: number;
 }
 
+// Isometric 3/4 view matching reference photo: solar roof on left (-X), gable front + equipment on right (+Z)
 const CAMERA_PRESETS: Record<
   SolarConfigId,
   { pos: [number, number, number]; target: [number, number, number] }
 > = {
-  'on-grid-string': { pos: [7.8, 5.4, 7.6], target: [0.4, 1.6, 0] },
-  'on-grid-micro': { pos: [5.4, 6.2, 6.8], target: [-0.6, 2.2, 0.2] },
-  'hybrid-backup': { pos: [8.2, 4.8, 6.4], target: [0.8, 1.5, -0.1] },
-  'off-grid': { pos: [6.8, 5.1, 7.2], target: [0.2, 1.5, 0.1] },
-  'backup-only': { pos: [7.6, 3.8, 5.2], target: [1.5, 1.3, -0.2] },
-  'zero-export': { pos: [8.6, 4.9, 5.8], target: [1.0, 1.6, -0.4] },
+  'on-grid-string': { pos: [-7.4, 5.2, 8.6], target: [0.2, 1.7, 0.4] },
+  'on-grid-micro': { pos: [-8.2, 5.8, 6.2], target: [-0.6, 2.2, 0.2] },
+  'hybrid-backup': { pos: [-6.4, 4.9, 9.2], target: [0.4, 1.6, 0.7] },
+  'off-grid': { pos: [-7.6, 5.4, 8.2], target: [0.0, 1.7, 0.4] },
+  'backup-only': { pos: [-4.2, 4.0, 9.0], target: [1.1, 1.4, 1.6] },
+  'zero-export': { pos: [-6.2, 5.0, 9.4], target: [0.6, 1.6, 0.8] },
 };
 
 export function CameraRig({ configId, resetSignal }: CameraRigProps) {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const { camera } = useThree();
   const isAnimating = useRef(true);
-  const desiredPos = useRef(new THREE.Vector3(7.8, 5.4, 7.6));
-  const desiredTarget = useRef(new THREE.Vector3(0.4, 1.6, 0));
+  const desiredPos = useRef(new THREE.Vector3(-7.4, 5.2, 8.6));
+  const desiredTarget = useRef(new THREE.Vector3(0.2, 1.7, 0.4));
 
   useEffect(() => {
     const preset = CAMERA_PRESETS[configId];
@@ -58,9 +59,9 @@ export function CameraRig({ configId, resetSignal }: CameraRigProps) {
       makeDefault
       enableDamping
       dampingFactor={0.08}
-      minDistance={5}
-      maxDistance={16}
-      maxPolarAngle={Math.PI / 2.12}
+      minDistance={5.5}
+      maxDistance={17}
+      maxPolarAngle={Math.PI / 2.15}
       onStart={() => {
         isAnimating.current = false;
       }}

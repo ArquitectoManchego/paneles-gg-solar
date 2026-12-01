@@ -34,7 +34,7 @@ function FlowStream({
   );
 
   const tubeGeom = useMemo(
-    () => new THREE.TubeGeometry(curve, 24, 0.028, 8, false),
+    () => new THREE.TubeGeometry(curve, 24, 0.024, 8, false),
     [curve]
   );
 
@@ -48,8 +48,7 @@ function FlowStream({
       if (!m) continue;
       let t = (tBase + i / count) % 1;
       if (reverse) t = 1 - t;
-      const pos = curve.getPointAt(t);
-      m.position.copy(pos);
+      m.position.copy(curve.getPointAt(t));
     }
   });
 
@@ -57,9 +56,9 @@ function FlowStream({
     <group>
       <mesh geometry={tubeGeom}>
         <meshStandardMaterial
-          color={active ? color : '#334155'}
+          color={active ? color : '#475569'}
           emissive={active ? color : '#000000'}
-          emissiveIntensity={active ? 0.45 : 0}
+          emissiveIntensity={active ? 0.5 : 0}
           roughness={0.5}
         />
       </mesh>
@@ -71,7 +70,7 @@ function FlowStream({
               meshRefs.current[i] = el;
             }}
           >
-            <sphereGeometry args={[0.075, 10, 10]} />
+            <sphereGeometry args={[0.068, 10, 10]} />
             <meshStandardMaterial
               color={color}
               emissive={color}
@@ -117,53 +116,55 @@ export function EnergyFlowParticles({
     config.hasBlackoutBackup ||
     (config.usesCFE && !isBlackout);
 
+  // Conduit paths aligned to the pitched solar roof -> front-right equipment bay -> CFE pedestal -> CFE pole
   const pvToInverterPath: [number, number, number][] = useMemo(
     () => [
-      [0.6, 3.18, 0.55],
-      [2.15, 3.05, 0.55],
-      [2.15, 2.1, 0.55],
+      [-1.15, 3.25, 1.95],
+      [-0.2, 4.02, 2.55],
+      [1.38, 2.95, 2.58],
+      [1.38, 1.96, 2.58],
     ],
     []
   );
 
   const inverterToBatteryPath: [number, number, number][] = useMemo(
     () => [
-      [2.22, 1.4, 0.55],
-      [2.22, 1.05, 0.55],
+      [1.38, 1.32, 2.64],
+      [1.38, 1.02, 2.64],
     ],
     []
   );
 
   const inverterToProtectionsPath: [number, number, number][] = useMemo(
     () => [
-      [2.15, 1.68, 0.25],
-      [2.15, 1.58, -0.22],
-    ],
-    []
-  );
-
-  const protectionsToCfePath: [number, number, number][] = useMemo(
-    () => [
-      [2.15, 1.52, -0.68],
-      [2.15, 1.48, -1.18],
-    ],
-    []
-  );
-
-  const cfeToPolePath: [number, number, number][] = useMemo(
-    () => [
-      [2.15, 1.72, -1.35],
-      [2.15, 2.95, -1.35],
-      [3.4, 3.7, -0.9],
-      [4.75, 4.1, -0.4],
+      [1.62, 1.58, 2.6],
+      [1.82, 1.56, 2.6],
     ],
     []
   );
 
   const protectionsToHousePath: [number, number, number][] = useMemo(
     () => [
-      [2.05, 1.55, -0.45],
-      [1.3, 1.55, -0.45],
+      [1.98, 1.56, 2.52],
+      [1.98, 1.56, 2.1],
+    ],
+    []
+  );
+
+  const protectionsToCfePath: [number, number, number][] = useMemo(
+    () => [
+      [2.16, 1.48, 2.56],
+      [2.5, 1.25, 2.42],
+      [2.75, 1.02, 2.22],
+    ],
+    []
+  );
+
+  const cfeToPolePath: [number, number, number][] = useMemo(
+    () => [
+      [2.75, 1.32, 2.15],
+      [3.35, 2.75, 1.55],
+      [4.5, 3.95, 0.62],
     ],
     []
   );
@@ -175,8 +176,8 @@ export function EnergyFlowParticles({
           points={pvToInverterPath}
           color="#fbbf24"
           active={solarGenerating}
-          speed={0.6}
-          count={5}
+          speed={0.55}
+          count={6}
         />
       )}
 
@@ -195,8 +196,8 @@ export function EnergyFlowParticles({
         points={inverterToProtectionsPath}
         color={batteryDischarging ? '#22d3ee' : '#34d399'}
         active={housePowered}
-        speed={0.7}
-        count={3}
+        speed={0.75}
+        count={2}
       />
 
       <FlowStream
@@ -214,7 +215,7 @@ export function EnergyFlowParticles({
             color={exportingToGrid ? '#10b981' : '#38bdf8'}
             active={exportingToGrid || importingFromGrid}
             reverse={importingFromGrid}
-            speed={0.7}
+            speed={0.65}
             count={3}
           />
           <FlowStream
