@@ -1,6 +1,10 @@
 import { CfeTariffId, CityHsp } from '@/types/solar';
 
 export const MEXICO_CITIES_HSP: CityHsp[] = [
+  { id: 'boca', name: 'Boca del Río', state: 'Veracruz', hsp: 4.8, defaultTariff: '1C' },
+  { id: 'ver', name: 'Veracruz', state: 'Veracruz', hsp: 4.8, defaultTariff: '1C' },
+  { id: 'med', name: 'Medellín', state: 'Veracruz', hsp: 4.8, defaultTariff: '1C' },
+  { id: 'xal', name: 'Xalapa', state: 'Veracruz', hsp: 4.4, defaultTariff: '1B' },
   { id: 'mty', name: 'Monterrey', state: 'Nuevo León', hsp: 5.4, defaultTariff: '1C' },
   { id: 'cdmx', name: 'Ciudad de México', state: 'CDMX', hsp: 5.1, defaultTariff: 'DAC' },
   { id: 'gdl', name: 'Guadalajara', state: 'Jalisco', hsp: 5.6, defaultTariff: 'DAC' },

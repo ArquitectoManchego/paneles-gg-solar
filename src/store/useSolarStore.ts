@@ -42,7 +42,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   brandName: 'GG Solar',
   whatsappNumber: '528112345678',
   companyEmail: 'proyectos@ggsolar.mx',
-  defaultCityId: 'mty',
+  defaultCityId: 'boca',
   usdToMxnRate: 20.0,
   exchangeBufferPercent: 2.0,
   ivaPercent: 16,
@@ -155,6 +155,26 @@ export const useSolarStore = create<SolarStoreState>()(
     }),
     {
       name: 'gg-solar-mx-storage-v1',
+      version: 2,
+      migrate: (persistedState: unknown, version: number) => {
+        if (
+          version < 2 &&
+          persistedState &&
+          typeof persistedState === 'object'
+        ) {
+          const state = persistedState as Partial<SolarStoreState>;
+          if (state.settings && state.settings.defaultCityId === 'mty') {
+            return {
+              ...state,
+              settings: {
+                ...state.settings,
+                defaultCityId: 'boca',
+              },
+            } as SolarStoreState;
+          }
+        }
+        return persistedState as SolarStoreState;
+      },
     }
   )
 );

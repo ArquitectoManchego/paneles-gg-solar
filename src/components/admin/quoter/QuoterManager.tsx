@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, CheckCircle2, History, Sparkles, Trash2 } from 'lucide-react';
 import { useSolarStore } from '@/store/useSolarStore';
 import { SOLAR_CONFIGURATIONS, getConfigurationById } from '@/data/configurations';
@@ -45,8 +45,14 @@ export function QuoterManager() {
   const [clientName, setClientName] = useState('');
   const [clientPhone, setClientPhone] = useState('');
   const [clientEmail, setClientEmail] = useState('');
-  const [cityId, setCityId] = useState(settings.defaultCityId || 'mty');
+  const [cityId, setCityId] = useState(settings.defaultCityId || 'boca');
   const [tariff, setTariff] = useState<CfeTariffId>('DAC');
+
+  useEffect(() => {
+    if (settings.defaultCityId) {
+      setCityId(settings.defaultCityId);
+    }
+  }, [settings.defaultCityId]);
   const [bimonthlyBill, setBimonthlyBill] = useState(6000);
   const [configId, setConfigId] = useState<SolarConfigId>('on-grid-string');
   const [panelCount, setPanelCount] = useState(8);
@@ -255,6 +261,8 @@ export function QuoterManager() {
             <label className="text-slate-400">Ciudad / Tarifa CFE</label>
             <div className="mt-1 flex gap-1.5">
               <select
+                data-testid="quoter-city-select"
+                aria-label="Ciudad del proyecto"
                 value={cityId}
                 onChange={(e) => setCityId(e.target.value)}
                 className="w-3/5 rounded-lg border border-slate-700 bg-slate-950 px-2 py-2 text-white"

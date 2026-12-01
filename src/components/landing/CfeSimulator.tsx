@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Area,
   AreaChart,
@@ -24,8 +24,14 @@ export function CfeSimulator() {
   const settings = useSolarStore((s) => s.settings);
   const [bimonthlyBill, setBimonthlyBill] = useState(5500);
   const [tariff, setTariff] = useState<CfeTariffId>('DAC');
-  const [cityId, setCityId] = useState(settings.defaultCityId || 'mty');
+  const [cityId, setCityId] = useState(settings.defaultCityId || 'boca');
   const [includeBatteries, setIncludeBatteries] = useState(false);
+
+  useEffect(() => {
+    if (settings.defaultCityId) {
+      setCityId(settings.defaultCityId);
+    }
+  }, [settings.defaultCityId]);
 
   const result = useMemo(
     () =>

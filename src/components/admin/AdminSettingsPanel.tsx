@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Download, RotateCcw, Save, Upload } from 'lucide-react';
 import { useSolarStore } from '@/store/useSolarStore';
 import { MEXICO_CITIES_HSP } from '@/data/cfeTariffs';
@@ -16,6 +16,10 @@ export function AdminSettingsPanel() {
 
   const [form, setForm] = useState(settings);
   const [statusMsg, setStatusMsg] = useState('');
+
+  useEffect(() => {
+    setForm(settings);
+  }, [settings]);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -92,8 +96,12 @@ export function AdminSettingsPanel() {
             />
           </div>
           <div>
-            <label className="text-slate-400">Ciudad Base por Defecto</label>
+            <label htmlFor="settings-default-city" className="text-slate-400">
+              Ciudad Base por Defecto
+            </label>
             <select
+              id="settings-default-city"
+              data-testid="settings-default-city-select"
               value={form.defaultCityId}
               onChange={(e) => setForm({ ...form, defaultCityId: e.target.value })}
               className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white"
