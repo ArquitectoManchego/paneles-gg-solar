@@ -22,13 +22,13 @@ const ALL_HOTSPOTS: HotspotId[] = [
 
 // Staggered positions so floating labels stay clearly separated from the default orbit view
 const HOTSPOT_POSITIONS: Record<HotspotId, [number, number, number]> = {
-  panels: [-1.2, 4.15, -0.35],
-  microinverters: [-0.9, 3.35, 1.95],
-  inverter: [2.35, 2.65, 1.15],
-  battery: [2.5, 0.4, 1.25],
-  protections: [2.35, 2.4, -0.45],
-  'smart-meter': [2.5, 0.45, -0.65],
-  'cfe-meter': [2.35, 2.05, -2.0],
+  panels: [-1.2, 4.2, -0.35],
+  microinverters: [-0.9, 3.45, 1.95],
+  inverter: [2.35, 3.05, 1.25],
+  battery: [2.5, 0.3, 1.25],
+  protections: [2.35, 1.95, -0.45],
+  'smart-meter': [2.5, 0.55, -0.95],
+  'cfe-meter': [3.95, 3.25, -0.75],
 };
 
 const HOTSPOT_SHORT_LABEL: Record<HotspotId, string> = {
@@ -57,7 +57,6 @@ export function HotspotOverlay({
             key={id}
             position={HOTSPOT_POSITIONS[id]}
             center
-            distanceFactor={14}
             zIndexRange={[20, 0]}
           >
             <button
