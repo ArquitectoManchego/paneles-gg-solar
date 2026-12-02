@@ -5,6 +5,9 @@ let cachedPatioTex: THREE.CanvasTexture | null = null;
 let cachedRoofTex: THREE.CanvasTexture | null = null;
 let cachedTrunkingTex: THREE.CanvasTexture | null = null;
 let cachedGxTouchTex: THREE.CanvasTexture | null = null;
+let cachedFroniusTex: THREE.CanvasTexture | null = null;
+let cachedDeyeTex: THREE.CanvasTexture | null = null;
+let cachedSmartMeterTex: THREE.CanvasTexture | null = null;
 
 /** Generates a crisp monocrystalline solar panel texture with white cell grid & busbars */
 export function getSolarPanelTexture(): THREE.CanvasTexture {
@@ -258,5 +261,108 @@ export function getGxTouchTexture(): THREE.CanvasTexture {
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   cachedGxTouchTex = tex;
+  return tex;
+}
+
+/** Generates illuminated LCD display texture for Fronius Primo inverter */
+export function getFroniusLcdTexture(): THREE.CanvasTexture {
+  if (cachedFroniusTex) return cachedFroniusTex;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 192;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d')!;
+
+  ctx.fillStyle = '#0F172A';
+  ctx.fillRect(0, 0, 192, 128);
+  ctx.fillStyle = '#1E293B';
+  ctx.fillRect(6, 6, 180, 24);
+  ctx.fillStyle = '#38BDF8';
+  ctx.font = 'bold 12px sans-serif';
+  ctx.fillText('FRONIUS PRIMO', 12, 22);
+  ctx.fillStyle = '#34D399';
+  ctx.font = 'bold 26px sans-serif';
+  ctx.fillText('4.85 kW', 14, 68);
+  ctx.fillStyle = '#E2E8F0';
+  ctx.font = '12px sans-serif';
+  ctx.fillText('ON-GRID · 220V CA', 14, 96);
+  ctx.fillStyle = '#10B981';
+  ctx.fillRect(14, 108, 164, 6);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  cachedFroniusTex = tex;
+  return tex;
+}
+
+/** Generates color touchscreen UI texture for Deye 8 kW Hybrid Inverter */
+export function getDeyeScreenTexture(): THREE.CanvasTexture {
+  if (cachedDeyeTex) return cachedDeyeTex;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 176;
+  const ctx = canvas.getContext('2d')!;
+
+  ctx.fillStyle = '#09111E';
+  ctx.fillRect(0, 0, 256, 176);
+  ctx.fillStyle = '#0F1E33';
+  ctx.fillRect(0, 0, 256, 26);
+  ctx.fillStyle = '#38BDF8';
+  ctx.font = 'bold 12px sans-serif';
+  ctx.fillText('DEYE 8K HYBRID · 120/240V', 10, 17);
+
+  // Solar -> Inverter -> Loads / Battery icons
+  const boxes = [
+    { x: 14, y: 40, w: 64, h: 46, border: '#F59E0B', text: 'FV 6.4kW', color: '#FDE68A' },
+    { x: 96, y: 40, w: 64, h: 46, border: '#38BDF8', text: 'DEYE 8K', color: '#E0F2FE' },
+    { x: 178, y: 40, w: 64, h: 46, border: '#10B981', text: 'CASA OK', color: '#A7F3D0' },
+    { x: 14, y: 108, w: 104, h: 46, border: '#22D3EE', text: 'LITIO 94%', color: '#CFFAFE' },
+    { x: 138, y: 108, w: 104, h: 46, border: '#3B82F6', text: 'CFE SYNC', color: '#BFDBFE' },
+  ];
+  for (const b of boxes) {
+    ctx.fillStyle = '#111C2E';
+    ctx.fillRect(b.x, b.y, b.w, b.h);
+    ctx.strokeStyle = b.border;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(b.x, b.y, b.w, b.h);
+    ctx.fillStyle = b.color;
+    ctx.font = 'bold 11px sans-serif';
+    ctx.fillText(b.text, b.x + 8, b.y + 27);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  cachedDeyeTex = tex;
+  return tex;
+}
+
+/** Generates glowing amber LCD texture for Huawei DDSU666-H Zero-Export Smart Meter */
+export function getSmartMeterLcdTexture(): THREE.CanvasTexture {
+  if (cachedSmartMeterTex) return cachedSmartMeterTex;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 192;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d')!;
+
+  ctx.fillStyle = '#1C1005';
+  ctx.fillRect(0, 0, 192, 128);
+  ctx.strokeStyle = '#F97316';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(4, 4, 184, 120);
+  ctx.fillStyle = '#FDBA74';
+  ctx.font = 'bold 12px sans-serif';
+  ctx.fillText('SMART METER CT', 14, 28);
+  ctx.fillStyle = '#FB923C';
+  ctx.font = 'bold 24px monospace';
+  ctx.fillText('0.00 kW', 14, 68);
+  ctx.fillStyle = '#34D399';
+  ctx.font = 'bold 13px sans-serif';
+  ctx.fillText('EXP: ZERO ACTIVE', 14, 102);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  cachedSmartMeterTex = tex;
   return tex;
 }

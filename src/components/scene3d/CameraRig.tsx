@@ -17,12 +17,12 @@ const CAMERA_PRESETS: Record<
   SolarConfigId,
   { pos: [number, number, number]; target: [number, number, number] }
 > = {
-  'on-grid-string': { pos: [-7.4, 5.2, 8.6], target: [0.2, 1.7, 0.4] },
-  'on-grid-micro': { pos: [-8.2, 5.8, 6.2], target: [-0.6, 2.2, 0.2] },
-  'hybrid-backup': { pos: [-6.4, 4.9, 9.2], target: [0.4, 1.6, 0.7] },
+  'on-grid-string': { pos: [-5.8, 4.5, 9.0], target: [0.45, 1.65, 0.85] },
+  'on-grid-micro': { pos: [-6.6, 5.1, 8.0], target: [-0.25, 2.05, 0.65] },
+  'hybrid-backup': { pos: [-5.0, 4.1, 9.0], target: [0.65, 1.55, 1.05] },
   'off-grid': { pos: [-5.2, 4.2, 8.8], target: [0.45, 1.65, 0.95] },
-  'backup-only': { pos: [-4.2, 4.0, 9.0], target: [1.1, 1.4, 1.6] },
-  'zero-export': { pos: [-6.2, 5.0, 9.4], target: [0.6, 1.6, 0.8] },
+  'backup-only': { pos: [-3.4, 3.6, 8.8], target: [1.25, 1.35, 1.75] },
+  'zero-export': { pos: [-5.2, 4.2, 9.1], target: [0.65, 1.55, 1.05] },
 };
 
 export function CameraRig({ configId, resetSignal }: CameraRigProps) {

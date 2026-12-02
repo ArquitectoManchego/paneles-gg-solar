@@ -11,7 +11,6 @@ interface HouseModelProps {
   houseHasPower: boolean;
   usesCFE: boolean;
   isBlackout: boolean;
-  isOffGrid?: boolean;
 }
 
 // Shared exact roof geometry constants (Ridge runs along Z, width along X)
@@ -26,7 +25,6 @@ export function HouseModel({
   houseHasPower,
   usesCFE,
   isBlackout,
-  isOffGrid = false,
 }: HouseModelProps) {
   const lampRef = useRef<THREE.PointLight>(null);
 
@@ -263,7 +261,6 @@ export function HouseModel({
         isNight={isNight}
         usesCFE={usesCFE}
         isBlackout={isBlackout}
-        isOffGrid={isOffGrid}
       />
     </group>
   );

@@ -7,18 +7,36 @@ export type SolarConfigId =
   | 'zero-export';
 
 export type HotspotId =
-  | 'panels'
-  | 'microinverters'
-  | 'inverter'
-  | 'battery'
-  | 'protections'
-  | 'smart-meter'
-  | 'cfe-meter'
+  | 'str-panels'
+  | 'str-fronius'
+  | 'str-protections'
+  | 'str-cfe'
+  | 'str-monitor'
+  | 'mic-micros'
+  | 'mic-panels'
+  | 'mic-dtu'
+  | 'mic-combiner'
+  | 'mic-cfe'
+  | 'hyb-deye'
+  | 'hyb-batteries'
+  | 'hyb-subpanel'
+  | 'hyb-smart-dc'
+  | 'hyb-cfe'
   | 'offgrid-multiplus'
   | 'offgrid-mppt-lynx'
   | 'offgrid-bslbatt'
   | 'offgrid-protections'
-  | 'offgrid-gx-touch';
+  | 'offgrid-gx-touch'
+  | 'bkp-multiplus'
+  | 'bkp-batteries'
+  | 'bkp-lynx'
+  | 'bkp-subpanel'
+  | 'bkp-cfe-gx'
+  | 'zex-panels'
+  | 'zex-huawei'
+  | 'zex-smart-ct'
+  | 'zex-protections'
+  | 'zex-cfe';
 
 export interface SolarConfigurationSpec {
   id: SolarConfigId;
