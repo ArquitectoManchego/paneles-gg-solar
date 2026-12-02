@@ -179,6 +179,7 @@ export function SolarHouseCanvas({
             houseHasPower={houseHasPower}
             usesCFE={config.usesCFE}
             isBlackout={isBlackout}
+            isOffGrid={config.id === 'off-grid'}
           />
           <SolarComponents3D
             config={config}

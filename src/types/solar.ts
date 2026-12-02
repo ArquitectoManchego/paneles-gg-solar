@@ -13,7 +13,12 @@ export type HotspotId =
   | 'battery'
   | 'protections'
   | 'smart-meter'
-  | 'cfe-meter';
+  | 'cfe-meter'
+  | 'offgrid-multiplus'
+  | 'offgrid-mppt-lynx'
+  | 'offgrid-bslbatt'
+  | 'offgrid-protections'
+  | 'offgrid-gx-touch';
 
 export interface SolarConfigurationSpec {
   id: SolarConfigId;
@@ -31,6 +36,8 @@ export interface SolarConfigurationSpec {
   typicalRoiYears: string;
   accentColor: string;
   badge: string;
+  detailBadge?: string;
+  customPills?: { icon: 'sun' | 'battery' | 'zap' | 'shield' | 'monitor'; label: string }[];
   activeComponents: HotspotId[];
   pros: string[];
   cons: string[];

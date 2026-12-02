@@ -4,6 +4,7 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { SolarConfigurationSpec } from '@/types/solar';
+import { OffGridEnergyFlows } from './offgrid/OffGridEnergyFlows';
 
 interface EnergyFlowParticlesProps {
   config: SolarConfigurationSpec;
@@ -87,6 +88,10 @@ export function EnergyFlowParticles({
   isNight,
   isBlackout,
 }: EnergyFlowParticlesProps) {
+  if (config.id === 'off-grid') {
+    return <OffGridEnergyFlows isNight={isNight} />;
+  }
+
   const solarGenerating =
     config.usesPanels &&
     !isNight &&

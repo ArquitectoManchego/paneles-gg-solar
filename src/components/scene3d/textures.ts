@@ -3,6 +3,8 @@ import * as THREE from 'three';
 let cachedSolarTex: THREE.CanvasTexture | null = null;
 let cachedPatioTex: THREE.CanvasTexture | null = null;
 let cachedRoofTex: THREE.CanvasTexture | null = null;
+let cachedTrunkingTex: THREE.CanvasTexture | null = null;
+let cachedGxTouchTex: THREE.CanvasTexture | null = null;
 
 /** Generates a crisp monocrystalline solar panel texture with white cell grid & busbars */
 export function getSolarPanelTexture(): THREE.CanvasTexture {
@@ -151,5 +153,110 @@ export function getStandingSeamRoofTexture(): THREE.CanvasTexture {
   tex.wrapT = THREE.RepeatWrapping;
   tex.colorSpace = THREE.SRGBColorSpace;
   cachedRoofTex = tex;
+  return tex;
+}
+
+/** Generates industrial slotted gray cable trunking texture (#8E959B) */
+export function getSlottedTrunkingTexture(): THREE.CanvasTexture {
+  if (cachedTrunkingTex) return cachedTrunkingTex;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 64;
+  const ctx = canvas.getContext('2d')!;
+
+  ctx.fillStyle = '#8E959B';
+  ctx.fillRect(0, 0, 256, 64);
+
+  // Subtle metallic highlight center band
+  ctx.fillStyle = '#9BA2A8';
+  ctx.fillRect(0, 18, 256, 28);
+
+  // Slotted side vent teeth along top and bottom borders
+  ctx.fillStyle = '#5B6268';
+  for (let x = 6; x < 252; x += 14) {
+    ctx.fillRect(x, 2, 7, 13);
+    ctx.fillRect(x, 49, 7, 13);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 1);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  cachedTrunkingTex = tex;
+  return tex;
+}
+
+/** Generates illuminated Victron GX Touch energy-flow display texture */
+export function getGxTouchTexture(): THREE.CanvasTexture {
+  if (cachedGxTouchTex) return cachedGxTouchTex;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 160;
+  const ctx = canvas.getContext('2d')!;
+
+  ctx.fillStyle = '#0B1220';
+  ctx.fillRect(0, 0, 256, 160);
+
+  // Top Victron header bar
+  ctx.fillStyle = '#13213C';
+  ctx.fillRect(0, 0, 256, 24);
+  ctx.fillStyle = '#38BDF8';
+  ctx.font = 'bold 11px sans-serif';
+  ctx.fillText('VRM · OFF-GRID 3F', 10, 16);
+
+  // Center MultiPlus tile (Victron blue)
+  ctx.fillStyle = '#0066B3';
+  ctx.fillRect(88, 38, 80, 50);
+  ctx.strokeStyle = '#38BDF8';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(88, 38, 80, 50);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = 'bold 10px sans-serif';
+  ctx.fillText('9 kVA 3F', 104, 60);
+  ctx.fillStyle = '#7DD3FC';
+  ctx.fillText('48V BUS', 106, 76);
+
+  // Left AC Loads tile (emerald)
+  ctx.fillStyle = '#064E3B';
+  ctx.fillRect(14, 42, 58, 42);
+  ctx.strokeStyle = '#10B981';
+  ctx.strokeRect(14, 42, 58, 42);
+  ctx.fillStyle = '#A7F3D0';
+  ctx.fillText('CASA AC', 20, 66);
+
+  // Right Solar MPPT tile (amber)
+  ctx.fillStyle = '#451A03';
+  ctx.fillRect(184, 42, 58, 42);
+  ctx.strokeStyle = '#F59E0B';
+  ctx.strokeRect(184, 42, 58, 42);
+  ctx.fillStyle = '#FDE68A';
+  ctx.fillText('SOLAR', 194, 66);
+
+  // Bottom Battery tile (cyan/blue)
+  ctx.fillStyle = '#082F49';
+  ctx.fillRect(72, 106, 112, 40);
+  ctx.strokeStyle = '#22D3EE';
+  ctx.strokeRect(72, 106, 112, 40);
+  ctx.fillStyle = '#E0F2FE';
+  ctx.fillText('BSLBATT 96%', 92, 130);
+
+  // Glowing flow connector lines
+  ctx.strokeStyle = '#38BDF8';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(72, 63);
+  ctx.lineTo(88, 63);
+  ctx.moveTo(168, 63);
+  ctx.lineTo(184, 63);
+  ctx.moveTo(128, 88);
+  ctx.lineTo(128, 106);
+  ctx.stroke();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  cachedGxTouchTex = tex;
   return tex;
 }

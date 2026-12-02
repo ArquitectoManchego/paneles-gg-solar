@@ -93,11 +93,11 @@ export const SOLAR_CONFIGURATIONS: SolarConfigurationSpec[] = [
   },
   {
     id: 'off-grid',
-    name: 'Sistema Aislado (Off-Grid, Sin CFE)',
+    name: 'Sistema Aislado Trifásico (Off-Grid, Sin CFE)',
     shortName: 'Aislado Off-Grid',
     tagline: 'Independencia energética total donde no llega la red de CFE',
     description:
-      'Opera 100% independiente sin conexión a CFE. Los paneles alimentan las cargas diurnas y recargan un banco de baterías LiFePO4 dimensionado para garantizar energía durante la noche y días nublados.',
+      'Arquitectura profesional DC-Coupled a 48V con 3 inversores Victron MultiPlus-II (L1, L2, L3), controlador SmartSolar MPPT, bus de distribución Lynx y banco de 4 baterías BSLBATT LiFePO4 para operar aires acondicionados y cargas pesadas 24/7 sin conexión a CFE.',
     usesCFE: false,
     usesPanels: true,
     usesBatteries: true,
@@ -108,18 +108,32 @@ export const SOLAR_CONFIGURATIONS: SolarConfigurationSpec[] = [
     typicalRoiYears: 'Menor costo vs. tender red CFE',
     accentColor: '#a855f7',
     badge: '100% Autónomo',
-    activeComponents: ['panels', 'inverter', 'battery', 'protections'],
+    detailBadge: '100% Independiente · 9 kVA Trifásico',
+    customPills: [
+      { icon: 'sun', label: 'Paneles: Sí' },
+      { icon: 'battery', label: 'Baterías: 4x LiFePO4 51.2V' },
+      { icon: 'zap', label: 'Salida: Trifásica 120/208V' },
+      { icon: 'shield', label: 'CFE: Sin Red' },
+      { icon: 'monitor', label: 'Monitoreo: VRM 24/7' },
+    ],
+    activeComponents: [
+      'offgrid-multiplus',
+      'offgrid-mppt-lynx',
+      'offgrid-bslbatt',
+      'offgrid-protections',
+      'offgrid-gx-touch',
+    ],
     pros: [
-      'Cero dependencia y cero recibos o trámites con CFE',
-      'Más económico que pagar extensión de líneas de media tensión y transformador',
-      'Escalable con módulos adicionales de baterías o planta de emergencia',
+      'Cero dependencia de CFE, apagones o variaciones de voltaje.',
+      'Soporta cargas trifásicas y equipos exigentes (aires acondicionados y bombas).',
+      'Arquitectura modular con bus DC Lynx y monitoreo remoto 24/7.',
     ],
     cons: [
-      'Toda la energía depende de tu generación y capacidad de banco de baterías',
-      'Requiere disciplina de consumo en electrodomésticos de alto arranque',
+      'Requiere espacio técnico ventilado para el arreglo de 3 inversores y 4 baterías.',
+      'El dimensionamiento solar y de litio debe cubrir días nublados consecutivos.',
     ],
-    defaultPanelCount: 8,
-    defaultBatteryCount: 3,
+    defaultPanelCount: 10,
+    defaultBatteryCount: 4,
   },
   {
     id: 'backup-only',
@@ -247,6 +261,46 @@ export const HOTSPOT_DETAILS: Record<HotspotId, HotspotInfo> = {
     description:
       'Registra por separado los kWh que consumes de la red CFE y los excedentes que inyectan tus paneles para compensarlos en tu recibo bimestral.',
     specHighlight: 'Trámite de contrato de interconexión incluido',
+  },
+  'offgrid-multiplus': {
+    id: 'offgrid-multiplus',
+    title: '3x MultiPlus-II (9 kVA Trifásico)',
+    subtitle: 'Inversores / Cargadores Victron · L1, L2, L3',
+    description:
+      'Tres inversores/cargadores Victron operando uno por fase (L1, L2, L3) para alimentar aires acondicionados, bombas y electrodomésticos sin CFE.',
+    specHighlight: '9 kVA Trifásico 120/208V · Bus 48V · Operación continua',
+  },
+  'offgrid-mppt-lynx': {
+    id: 'offgrid-mppt-lynx',
+    title: 'MPPT 250/100 + Bus DC Lynx',
+    subtitle: 'Regulación Solar + Distribución Bus 48V',
+    description:
+      'Controlador SmartSolar MPPT acoplado a dos distribuidores Lynx 1000 en canaleta ranurada para centralizar y proteger el bus de 48V.',
+    specHighlight: 'SmartSolar 250/100 + 2x Lynx 1000 · Canaleta industrial',
+  },
+  'offgrid-bslbatt': {
+    id: 'offgrid-bslbatt',
+    title: 'Banco 4x BSLBATT LiFePO4',
+    subtitle: 'Almacenamiento Mural de Litio 51.2V',
+    description:
+      'Cuatro baterías murales de litio ferrofosfato (51.2V) en paralelo para respaldo nocturno y autonomía en días nublados.',
+    specHighlight: '4x BSLBATT LiFePO4 51.2V · +6,000 ciclos',
+  },
+  'offgrid-protections': {
+    id: 'offgrid-protections',
+    title: 'Protecciones NOM DC/AC',
+    subtitle: 'Seguridad Eléctrica Fotovoltaica',
+    description:
+      'Caja de protecciones fotovoltaicas DC y tablero de distribución AC conforme a NOM-001-SEDE.',
+    specHighlight: 'Caja FV DC Suntree + Tablero AC Trifásico NOM-001-SEDE',
+  },
+  'offgrid-gx-touch': {
+    id: 'offgrid-gx-touch',
+    title: 'Monitor GX Touch + VRM 24/7',
+    subtitle: 'Supervisión Local y Remota Victron',
+    description:
+      'Pantalla local con monitoreo remoto 24/7 por fase, estado de carga (SOC) y salud de baterías.',
+    specHighlight: 'Pantalla táctil GX Touch · Portal VRM 24/7',
   },
 };
 

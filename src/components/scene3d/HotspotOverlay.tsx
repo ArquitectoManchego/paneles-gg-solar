@@ -18,6 +18,11 @@ const ALL_HOTSPOTS: HotspotId[] = [
   'protections',
   'smart-meter',
   'cfe-meter',
+  'offgrid-multiplus',
+  'offgrid-mppt-lynx',
+  'offgrid-bslbatt',
+  'offgrid-protections',
+  'offgrid-gx-touch',
 ];
 
 // Clearly separated 3D anchor coordinates for the front-left-to-right isometric camera
@@ -29,6 +34,11 @@ const HOTSPOT_POSITIONS: Record<HotspotId, [number, number, number]> = {
   protections: [2.25, 2.05, 2.75],
   'smart-meter': [2.35, 0.8, 2.95],
   'cfe-meter': [3.45, 1.75, 2.0],
+  'offgrid-multiplus': [1.88, 2.56, 2.75],
+  'offgrid-protections': [0.78, 2.38, 2.72],
+  'offgrid-gx-touch': [0.16, 1.56, 2.74],
+  'offgrid-mppt-lynx': [2.56, 1.38, 2.72],
+  'offgrid-bslbatt': [1.65, 0.16, 3.05],
 };
 
 const HOTSPOT_SHORT_LABEL: Record<HotspotId, string> = {
@@ -39,6 +49,11 @@ const HOTSPOT_SHORT_LABEL: Record<HotspotId, string> = {
   protections: 'Protecciones NOM',
   'smart-meter': 'Smart Meter CT',
   'cfe-meter': 'Medidor CFE',
+  'offgrid-multiplus': '3x MultiPlus-II (9 kVA Trifásico)',
+  'offgrid-mppt-lynx': 'MPPT 250/100 + Bus DC Lynx',
+  'offgrid-bslbatt': 'Banco 4x BSLBATT LiFePO4',
+  'offgrid-protections': 'Protecciones NOM DC/AC',
+  'offgrid-gx-touch': 'Monitor GX Touch + VRM 24/7',
 };
 
 export function HotspotOverlay({

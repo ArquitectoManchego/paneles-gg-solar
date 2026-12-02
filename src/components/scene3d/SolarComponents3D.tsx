@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { HotspotId, SolarConfigurationSpec } from '@/types/solar';
 import { HOUSE_HALF_W, ROOF_ANGLE, ROOF_RIDGE_Y } from './HouseModel';
 import { getSolarPanelTexture } from './textures';
+import { OffGridVictronSystem3D } from './offgrid/OffGridVictronSystem3D';
 
 interface SolarComponents3DProps {
   config: SolarConfigurationSpec;
@@ -67,11 +68,12 @@ export function SolarComponents3D({
       : '#f59e0b';
 
   const inverterOnline = config.hasBlackoutBackup || (!isBlackout && !isNight);
+  const isOffGrid = config.id === 'off-grid';
 
   return (
     <group name="solar-equipment">
       {/* 1. FLUSH-MOUNTED 12-PANEL SOLAR ARRAY ON PITCHED ROOF */}
-      <AnimatedVisibility visible={config.usesPanels}>
+      <AnimatedVisibility visible={config.usesPanels && !isOffGrid}>
         <group
           position={[-midX, midY, 0]}
           rotation={[0, 0, ROOF_ANGLE]}
@@ -149,7 +151,7 @@ export function SolarComponents3D({
       </AnimatedVisibility>
 
       {/* 3. SLEEK RESIDENTIAL INVERTER (Front-Right Technical Zone) */}
-      <AnimatedVisibility visible={!config.usesMicroinverters}>
+      <AnimatedVisibility visible={!config.usesMicroinverters && !isOffGrid}>
         <group
           position={[1.38, 1.62, 2.58]}
           onClick={(e) => {
@@ -181,7 +183,7 @@ export function SolarComponents3D({
       </AnimatedVisibility>
 
       {/* 4. LiFePO4 MODULAR BATTERY STACK (Clean white tower on patio) */}
-      <AnimatedVisibility visible={config.usesBatteries}>
+      <AnimatedVisibility visible={config.usesBatteries && !isOffGrid}>
         <group
           position={[1.38, 0.58, 2.66]}
           onClick={(e) => {
@@ -213,26 +215,28 @@ export function SolarComponents3D({
       </AnimatedVisibility>
 
       {/* 5. NOM-001-SEDE PROTECTION CABINET */}
-      <group
-        position={[1.98, 1.56, 2.56]}
-        onClick={(e) => {
-          e.stopPropagation();
-          onSelectHotspot('protections');
-        }}
-      >
-        <mesh castShadow>
-          <boxGeometry args={[0.38, 0.5, 0.18]} />
-          <meshStandardMaterial color="#94a3b8" metalness={0.35} roughness={0.4} />
-        </mesh>
-        <mesh position={[0, 0.08, 0.1]}>
-          <boxGeometry args={[0.12, 0.12, 0.04]} />
-          <meshStandardMaterial color="#ef4444" />
-        </mesh>
-        <mesh position={[0, -0.14, 0.1]}>
-          <boxGeometry args={[0.28, 0.06, 0.02]} />
-          <meshStandardMaterial color="#facc15" />
-        </mesh>
-      </group>
+      <AnimatedVisibility visible={!isOffGrid}>
+        <group
+          position={[1.98, 1.56, 2.56]}
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelectHotspot('protections');
+          }}
+        >
+          <mesh castShadow>
+            <boxGeometry args={[0.38, 0.5, 0.18]} />
+            <meshStandardMaterial color="#94a3b8" metalness={0.35} roughness={0.4} />
+          </mesh>
+          <mesh position={[0, 0.08, 0.1]}>
+            <boxGeometry args={[0.12, 0.12, 0.04]} />
+            <meshStandardMaterial color="#ef4444" />
+          </mesh>
+          <mesh position={[0, -0.14, 0.1]}>
+            <boxGeometry args={[0.28, 0.06, 0.02]} />
+            <meshStandardMaterial color="#facc15" />
+          </mesh>
+        </group>
+      </AnimatedVisibility>
 
       {/* 6. SMART METER + CT SENSORS */}
       <AnimatedVisibility visible={config.usesSmartMeter}>
@@ -290,6 +294,15 @@ export function SolarComponents3D({
           </mesh>
         </group>
       </AnimatedVisibility>
+
+      {/* 8. OFF-GRID 3-PHASE 9 kVA VICTRON + BSLBATT SYSTEM (Exclusively mounted in 'off-grid') */}
+      {isOffGrid && (
+        <OffGridVictronSystem3D
+          isNight={isNight}
+          selectedHotspot={selectedHotspot}
+          onSelectHotspot={onSelectHotspot}
+        />
+      )}
     </group>
   );
 }

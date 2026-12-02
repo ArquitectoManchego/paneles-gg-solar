@@ -4,7 +4,9 @@ import {
   BatteryCharging,
   CheckCircle2,
   Cpu,
+  Monitor,
   ShieldAlert,
+  ShieldOff,
   Sun,
   Zap,
 } from 'lucide-react';
@@ -67,7 +69,7 @@ export function ConfigSelector({
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-base font-bold text-white">{activeConfig.name}</h3>
           <span className="shrink-0 rounded-lg bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-300">
-            ROI: {activeConfig.typicalRoiYears}
+            {activeConfig.detailBadge ?? `ROI: ${activeConfig.typicalRoiYears}`}
           </span>
         </div>
         <p className="mt-2 text-xs leading-relaxed text-slate-300">
@@ -76,22 +78,46 @@ export function ConfigSelector({
 
         {/* Feature Pills */}
         <div className="mt-3 flex flex-wrap gap-1.5">
-          <span className="inline-flex items-center gap-1 rounded-md bg-slate-800 px-2 py-1 text-[11px] text-slate-200">
-            <Sun className="h-3 w-3 text-amber-400" />
-            Paneles: {activeConfig.usesPanels ? 'Sí' : 'No'}
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-md bg-slate-800 px-2 py-1 text-[11px] text-slate-200">
-            <BatteryCharging className="h-3 w-3 text-emerald-400" />
-            Baterías: {activeConfig.usesBatteries ? 'Sí (LiFePO4)' : 'No'}
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-md bg-slate-800 px-2 py-1 text-[11px] text-slate-200">
-            <Zap className="h-3 w-3 text-sky-400" />
-            CFE: {activeConfig.usesCFE ? 'Conectado' : 'Sin Red'}
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-md bg-slate-800 px-2 py-1 text-[11px] text-slate-200">
-            <Cpu className="h-3 w-3 text-purple-400" />
-            Respaldo Apagón: {activeConfig.hasBlackoutBackup ? 'Sí' : 'No'}
-          </span>
+          {activeConfig.customPills ? (
+            activeConfig.customPills.map((pill, idx) => (
+              <span
+                key={idx}
+                className="inline-flex items-center gap-1 rounded-md bg-slate-800 px-2 py-1 text-[11px] text-slate-200"
+              >
+                {pill.icon === 'sun' && <Sun className="h-3 w-3 text-amber-400" />}
+                {pill.icon === 'battery' && (
+                  <BatteryCharging className="h-3 w-3 text-emerald-400" />
+                )}
+                {pill.icon === 'zap' && <Zap className="h-3 w-3 text-sky-400" />}
+                {pill.icon === 'shield' && (
+                  <ShieldOff className="h-3 w-3 text-purple-400" />
+                )}
+                {pill.icon === 'monitor' && (
+                  <Monitor className="h-3 w-3 text-cyan-400" />
+                )}
+                {pill.label}
+              </span>
+            ))
+          ) : (
+            <>
+              <span className="inline-flex items-center gap-1 rounded-md bg-slate-800 px-2 py-1 text-[11px] text-slate-200">
+                <Sun className="h-3 w-3 text-amber-400" />
+                Paneles: {activeConfig.usesPanels ? 'Sí' : 'No'}
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-md bg-slate-800 px-2 py-1 text-[11px] text-slate-200">
+                <BatteryCharging className="h-3 w-3 text-emerald-400" />
+                Baterías: {activeConfig.usesBatteries ? 'Sí (LiFePO4)' : 'No'}
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-md bg-slate-800 px-2 py-1 text-[11px] text-slate-200">
+                <Zap className="h-3 w-3 text-sky-400" />
+                CFE: {activeConfig.usesCFE ? 'Conectado' : 'Sin Red'}
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-md bg-slate-800 px-2 py-1 text-[11px] text-slate-200">
+                <Cpu className="h-3 w-3 text-purple-400" />
+                Respaldo Apagón: {activeConfig.hasBlackoutBackup ? 'Sí' : 'No'}
+              </span>
+            </>
+          )}
         </div>
 
         {/* Pros & Considerations */}

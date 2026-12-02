@@ -4,6 +4,7 @@ interface HouseLandscapeProps {
   isNight: boolean;
   usesCFE: boolean;
   isBlackout: boolean;
+  isOffGrid?: boolean;
 }
 
 function ManicuredShrub({
@@ -74,6 +75,7 @@ export function HouseLandscape({
   isNight,
   usesCFE,
   isBlackout,
+  isOffGrid = false,
 }: HouseLandscapeProps) {
   // Perimeter shrubs along left (-X) and front (+Z) manicured grass strips, matching the reference photo
   const leftShrubZ = [-3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0];
@@ -124,17 +126,19 @@ export function HouseLandscape({
         </mesh>
       </group>
 
-      {/* Small Wooden Entry Planter Box */}
-      <group position={[0.68, 0.22, 2.82]}>
-        <mesh castShadow receiveShadow>
-          <boxGeometry args={[0.58, 0.3, 0.32]} />
-          <meshStandardMaterial color="#8b5a36" roughness={0.8} />
-        </mesh>
-        <mesh position={[0, 0.22, 0]}>
-          <dodecahedronGeometry args={[0.2, 1]} />
-          <meshStandardMaterial color={isNight ? '#1f4922' : '#588337'} roughness={0.9} />
-        </mesh>
-      </group>
+      {/* Small Wooden Entry Planter Box (hidden in Off-Grid to keep technical wall unobstructed) */}
+      {!isOffGrid && (
+        <group position={[0.68, 0.22, 2.82]}>
+          <mesh castShadow receiveShadow>
+            <boxGeometry args={[0.58, 0.3, 0.32]} />
+            <meshStandardMaterial color="#8b5a36" roughness={0.8} />
+          </mesh>
+          <mesh position={[0, 0.22, 0]}>
+            <dodecahedronGeometry args={[0.2, 1]} />
+            <meshStandardMaterial color={isNight ? '#1f4922' : '#588337'} roughness={0.9} />
+          </mesh>
+        </group>
+      )}
 
       {/* Sleek CFE Utility Pole (Back-Right off the plinth — hidden in Off-Grid) */}
       {usesCFE && (

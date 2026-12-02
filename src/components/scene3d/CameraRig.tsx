@@ -20,7 +20,7 @@ const CAMERA_PRESETS: Record<
   'on-grid-string': { pos: [-7.4, 5.2, 8.6], target: [0.2, 1.7, 0.4] },
   'on-grid-micro': { pos: [-8.2, 5.8, 6.2], target: [-0.6, 2.2, 0.2] },
   'hybrid-backup': { pos: [-6.4, 4.9, 9.2], target: [0.4, 1.6, 0.7] },
-  'off-grid': { pos: [-7.6, 5.4, 8.2], target: [0.0, 1.7, 0.4] },
+  'off-grid': { pos: [-5.2, 4.2, 8.8], target: [0.45, 1.65, 0.95] },
   'backup-only': { pos: [-4.2, 4.0, 9.0], target: [1.1, 1.4, 1.6] },
   'zero-export': { pos: [-6.2, 5.0, 9.4], target: [0.6, 1.6, 0.8] },
 };
